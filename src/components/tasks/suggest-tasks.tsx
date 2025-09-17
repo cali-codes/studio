@@ -86,7 +86,7 @@ export function SuggestTasks({ courseId, courseName }: SuggestTasksProps) {
             taskType: 'Assignment',
             dueDate: format(new Date(), 'yyyy-MM-dd'),
             status: 'Pending',
-            weight: 0.05,
+            points: 50, // Default points
         })
     });
     toast({

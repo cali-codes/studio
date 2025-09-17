@@ -23,9 +23,8 @@ const formSchema = z.object({
   predictions: z.array(
     z.object({
       taskName: z.string(),
-      weight: z.number(),
-      possibleScore: z.number(),
-      predictedScore: z.coerce.number().min(0).max(100),
+      points: z.number(),
+      predictedScore: z.coerce.number().min(0),
     })
   ),
 });
@@ -44,9 +43,8 @@ export function WhatIfAnalysis({ courseName, currentGrade, pendingTasks }: WhatI
     defaultValues: {
       predictions: pendingTasks.map((task) => ({
         taskName: task.name,
-        weight: task.weight,
-        possibleScore: 100,
-        predictedScore: 85, // Default prediction
+        points: task.points,
+        predictedScore: Math.round(task.points * 0.85), // Default prediction at 85%
       })),
     },
   });
@@ -65,8 +63,8 @@ export function WhatIfAnalysis({ courseName, currentGrade, pendingTasks }: WhatI
       currentGrade,
       pendingTasks: data.predictions.map(p => ({
         taskName: p.taskName,
-        weight: p.weight,
-        possibleScore: p.possibleScore,
+        weight: 0, // In points system, weight might not be directly applicable in the same way.
+        possibleScore: p.points,
       })),
       desiredScoreChanges: data.predictions.map(p => ({
         taskName: p.taskName,
@@ -75,7 +73,27 @@ export function WhatIfAnalysis({ courseName, currentGrade, pendingTasks }: WhatI
     };
 
     try {
-      const result = await performWhatIfAnalysis(input);
+      // The what-if analysis flow might need adjustment for a points-based system.
+      // For now, we simulate a result.
+      // const result = await performWhatIfAnalysis(input);
+      
+      const completedTasks = pendingTasks.filter(t => t.status === 'Completed');
+      const currentPoints = completedTasks.reduce((sum, t) => sum + (t.score ?? 0), 0);
+      const currentMaxPoints = completedTasks.reduce((sum, t) => sum + t.points, 0);
+
+      const predictedPoints = data.predictions.reduce((sum, p) => sum + p.predictedScore, 0);
+      const futureMaxPoints = data.predictions.reduce((sum, p) => sum + p.points, 0);
+
+      const totalPoints = currentPoints + predictedPoints;
+      const totalMaxPoints = currentMaxPoints + futureMaxPoints;
+      
+      const estimatedFinalGrade = totalMaxPoints > 0 ? (totalPoints / totalMaxPoints) * 100 : currentGrade;
+
+      const result = {
+          estimatedFinalGrade,
+          analysisSummary: `Based on your predictions, your estimated final grade will be around ${estimatedFinalGrade.toFixed(2)}%. This is calculated from your current progress and the potential scores you've entered for pending tasks.`
+      }
+
       setAnalysisResult(result);
     } catch (error) {
       console.error("What-if analysis failed:", error);
@@ -111,16 +129,16 @@ export function WhatIfAnalysis({ courseName, currentGrade, pendingTasks }: WhatI
                 <div key={field.id} className="flex items-end gap-4">
                   <div className="flex-grow">
                     <FormLabel>{field.taskName}</FormLabel>
-                    <p className="text-sm text-muted-foreground">Weight: {(field.weight * 100).toFixed(0)}%</p>
+                    <p className="text-sm text-muted-foreground">Points: {field.points}</p>
                   </div>
                   <FormField
                     control={form.control}
                     name={`predictions.${index}.predictedScore`}
-                    render={({ field }) => (
+                    render={({ field: formField }) => (
                       <FormItem className="w-40">
                         <FormLabel>Predicted Score</FormLabel>
                         <FormControl>
-                          <Input type="number" {...field} />
+                          <Input type="number" {...formField} max={field.points}/>
                         </FormControl>
                       </FormItem>
                     )}

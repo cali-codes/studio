@@ -18,7 +18,7 @@ export interface Task {
   dueDate: string;
   status: TaskStatus;
   completionDate?: string;
-  weight: number;
+  points: number;
   score?: number;
   name: string;
 }

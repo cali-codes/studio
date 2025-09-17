@@ -39,8 +39,8 @@ const formSchema = z.object({
   weekNumber: z.coerce.number().min(1).max(10),
   taskType: z.enum(TASK_TYPES),
   dueDate: z.date(),
-  weight: z.coerce.number().min(0).max(1),
-  score: z.coerce.number().min(0).max(100).optional(),
+  points: z.coerce.number().min(0),
+  score: z.coerce.number().min(0).optional(),
 });
 
 type TaskFormProps = {
@@ -63,16 +63,18 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
           weekNumber: taskToEdit.weekNumber,
           taskType: taskToEdit.taskType,
           dueDate: new Date(taskToEdit.dueDate),
-          weight: taskToEdit.weight,
+          points: taskToEdit.points,
           score: taskToEdit.score,
         }
       : {
           name: "",
           weekNumber: 1,
           taskType: "Assignment",
-          weight: 0.05,
+          points: 50,
         },
   });
+  
+  const scoreMax = form.watch('points');
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const taskData = {
@@ -188,12 +190,12 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
-                name="weight"
+                name="points"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Weight (e.g., 0.05 for 5%)</FormLabel>
+                    <FormLabel>Points</FormLabel>
                     <FormControl>
-                      <Input type="number" step="0.01" min="0" max="1" {...field} />
+                      <Input type="number" min="0" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -204,9 +206,9 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
                 name="score"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Score (out of 100)</FormLabel>
+                    <FormLabel>Score (out of {scoreMax || '...'})</FormLabel>
                     <FormControl>
-                      <Input type="number" min="0" max="100" {...field} />
+                      <Input type="number" min="0" max={scoreMax} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

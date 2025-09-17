@@ -52,7 +52,7 @@ export function TaskTable({ tasks, courseId }: TaskTableProps) {
               <TableHead>Task</TableHead>
               <TableHead>Type</TableHead>
               <TableHead>Due Date</TableHead>
-              <TableHead>Weight</TableHead>
+              <TableHead>Points</TableHead>
               <TableHead>Score</TableHead>
               <TableHead className="w-[50px]">Actions</TableHead>
             </TableRow>
@@ -77,9 +77,9 @@ export function TaskTable({ tasks, courseId }: TaskTableProps) {
                     </Badge>
                   </TableCell>
                   <TableCell>{format(new Date(task.dueDate), "PP")}</TableCell>
-                  <TableCell>{(task.weight * 100).toFixed(0)}%</TableCell>
+                  <TableCell>{task.points}</TableCell>
                   <TableCell>
-                    {task.score !== undefined ? `${task.score}/100` : "N/A"}
+                    {task.score !== undefined ? `${task.score}/${task.points}` : "N/A"}
                   </TableCell>
                   <TableCell>
                     <TaskActions taskId={task.id} onEdit={() => handleEdit(task)} />

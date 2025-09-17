@@ -20,11 +20,11 @@ const PerformWhatIfAnalysisInputSchema = z.object({
     .array(
       z.object({
         taskName: z.string().describe('The name of the pending task.'),
-        weight: z.number().describe('The weight of the task (e.g., 0.1 for 10%).'),
+        points: z.number().describe('The points the task is worth.'),
         possibleScore: z.number().describe('The maximum possible score for the task.'),
       })
     )
-    .describe('An array of pending tasks with their weights and possible scores.'),
+    .describe('An array of pending tasks with their points and possible scores.'),
   desiredScoreChanges: z
     .array(
       z.object({
@@ -60,7 +60,7 @@ const prompt = ai.definePrompt({
   output: {schema: PerformWhatIfAnalysisOutputSchema},
   prompt: `You are a helpful AI assistant that helps university students predict their final grade in a course.
 
-You will receive the current grade, a list of pending tasks, their weights and possible scores, and a list of desired score changes for these tasks.
+You will receive the current grade, a list of pending tasks, their points and possible scores, and a list of desired score changes for these tasks.
 
 Based on this information, you will calculate the estimated final grade and provide a summary of the analysis.
 
@@ -68,18 +68,14 @@ Course Name: {{{courseName}}}
 Current Grade: {{{currentGrade}}}
 Pending Tasks:
 {{#each pendingTasks}}
-  - Task Name: {{{taskName}}}, Weight: {{{weight}}}, Possible Score: {{{possibleScore}}}
+  - Task Name: {{{taskName}}}, Points: {{{points}}}, Possible Score: {{{possibleScore}}}
 {{/each}}
 Desired Score Changes:
 {{#each desiredScoreChanges}}
   - Task Name: {{{taskName}}}, Predicted Score: {{{predictedScore}}}
 {{/each}}
 
-Calculate the estimated final grade by:
-1.  Calculating the potential score for each pending task based on the predicted score.
-2.  Calculating the weighted score for each task (predicted score * weight).
-3.  Summing the weighted scores for all pending tasks.
-4.  Adding the sum to the current grade to get the estimated final grade.
+Calculate the estimated final grade by considering all tasks (completed and pending with predictions) and their point values.
 
 Provide a summary of the analysis, highlighting the impact of the predicted scores on the final grade.
 

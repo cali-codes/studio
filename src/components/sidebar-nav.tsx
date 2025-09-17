@@ -12,7 +12,7 @@ import {
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import { useData } from "@/context/data-context";
-import { BookCopy, Home } from "lucide-react";
+import { BookCopy, Home, Calendar, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -104,6 +104,33 @@ export function SidebarNav() {
               </SidebarMenuSub>
             </CollapsibleContent>
           </Collapsible>
+          
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === "/calendar"}
+              tooltip="Calendar"
+            >
+              <Link href="/calendar">
+                <Calendar />
+                <span>My Calendar</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === "/grades"}
+              tooltip="Grades"
+            >
+              <Link href="/grades">
+                <GraduationCap />
+                <span>My Grades</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
         </SidebarMenu>
       </SidebarContent>
     </Sidebar>
