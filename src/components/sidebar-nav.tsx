@@ -64,7 +64,7 @@ export function SidebarNav() {
           </SidebarMenuItem>
 
           <Collapsible open={isCoursesOpen} onOpenChange={setIsCoursesOpen}>
-            <CollapsibleTrigger className="w-full">
+            <CollapsibleTrigger asChild>
               <SidebarMenuButton
                 className="justify-between"
                 isSubmenu
