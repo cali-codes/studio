@@ -21,4 +21,5 @@ export interface Task {
   points: number;
   score?: number;
   name: string;
+  comments?: string;
 }

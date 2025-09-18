@@ -54,6 +54,7 @@ export function TaskTable({ tasks, courseId }: TaskTableProps) {
               <TableHead>Due Date</TableHead>
               <TableHead>Points</TableHead>
               <TableHead>Score</TableHead>
+              <TableHead>Comments</TableHead>
               <TableHead className="w-[50px]">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -81,6 +82,7 @@ export function TaskTable({ tasks, courseId }: TaskTableProps) {
                   <TableCell>
                     {task.score !== undefined ? `${task.score}/${task.points}` : "N/A"}
                   </TableCell>
+                  <TableCell>{task.comments}</TableCell>
                   <TableCell>
                     <TaskActions taskId={task.id} onEdit={() => handleEdit(task)} />
                   </TableCell>
@@ -88,7 +90,7 @@ export function TaskTable({ tasks, courseId }: TaskTableProps) {
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={7} className="h-24 text-center">
+                <TableCell colSpan={8} className="h-24 text-center">
                   No tasks found for this course.
                 </TableCell>
               </TableRow>

@@ -34,6 +34,7 @@ import {
 import { DatePicker } from "../ui/date-picker";
 import { format } from "date-fns";
 import React from 'react';
+import { Textarea } from "../ui/textarea";
 
 const formSchema = z.object({
   name: z.string().min(1, "Task name is required"),
@@ -42,6 +43,7 @@ const formSchema = z.object({
   dueDate: z.date(),
   points: z.coerce.number().min(0),
   score: z.coerce.number().min(0).optional(),
+  comments: z.string().optional(),
 });
 
 type TaskFormProps = {
@@ -66,12 +68,14 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
           dueDate: new Date(taskToEdit.dueDate),
           points: taskToEdit.points,
           score: taskToEdit.score,
+          comments: taskToEdit.comments,
         }
       : {
           name: "",
           weekNumber: 1,
           taskType: "Assignment",
           points: 50,
+          comments: "",
         },
   });
   
@@ -224,6 +228,26 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
                 )}
               />
             </div>
+            
+            <FormField
+              control={form.control}
+              name="comments"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Comments</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      spellCheck="true"
+                      placeholder="Add any comments or notes for this task..."
+                      className="resize-y"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
 
             <DialogFooter>
               <Button type="submit">{taskToEdit ? "Save Changes" : "Add Task"}</Button>
