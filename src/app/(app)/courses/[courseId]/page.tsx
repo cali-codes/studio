@@ -7,7 +7,7 @@ import { calculateGrade } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
-import { useState, use } from "react";
+import { useState } from "react";
 import { TaskForm } from "@/components/tasks/task-form";
 import { WhatIfAnalysis } from "@/components/tasks/what-if-analysis";
 import { Separator } from "@/components/ui/separator";
@@ -21,15 +21,12 @@ export default function CourseDetailPage({
   const { getCourseById, getTasksByCourse } = useData();
   const [isAddTaskFormOpen, setIsAddTaskFormOpen] = useState(false);
 
-  // The `use` hook is now used to resolve the `params` promise
-  const resolvedParams = use(Promise.resolve(params));
-
-  const course = getCourseById(resolvedParams.courseId);
+  const course = getCourseById(params.courseId);
   if (!course) {
     notFound();
   }
 
-  const tasks = getTasksByCourse(resolvedParams.courseId);
+  const tasks = getTasksByCourse(params.courseId);
   const currentGrade = calculateGrade(tasks);
   const pendingTasks = tasks.filter(task => task.status === 'Pending');
 
