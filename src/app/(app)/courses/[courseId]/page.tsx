@@ -13,11 +13,15 @@ import { WhatIfAnalysis } from "@/components/tasks/what-if-analysis";
 import { Separator } from "@/components/ui/separator";
 import { SuggestTasks } from "@/components/tasks/suggest-tasks";
 
+type CourseDetailPageProps = {
+  params: {
+    courseId: string;
+  };
+};
+
 export default function CourseDetailPage({
   params,
-}: {
-  params: { courseId: string };
-}) {
+}: CourseDetailPageProps) {
   const { getCourseById, getTasksByCourse } = useData();
   const [isAddTaskFormOpen, setIsAddTaskFormOpen] = useState(false);
   const { courseId } = params;
