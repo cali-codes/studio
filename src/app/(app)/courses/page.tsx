@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Book, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { CourseActions } from "@/components/courses/course-actions";
 
 export default function CoursesPage() {
   const { courses } = useData();
@@ -39,9 +40,9 @@ export default function CoursesPage() {
       ) : (
         <div className="space-y-4">
           {courses.map((course) => (
-            <Link href={`/courses/${course.id}`} key={course.id}>
-              <Card className="hover:border-primary transition-colors">
-                <CardHeader className="flex flex-row items-center justify-between">
+            <Card key={course.id} className="hover:border-primary/20 transition-colors">
+              <CardHeader className="flex flex-row items-center justify-between">
+                <Link href={`/courses/${course.id}`} className="flex-grow">
                   <div className="flex items-center gap-4">
                     <div className="bg-secondary p-3 rounded-lg">
                       <Book className="w-6 h-6 text-primary" />
@@ -53,10 +54,15 @@ export default function CoursesPage() {
                       </CardDescription>
                     </div>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                </CardHeader>
-              </Card>
-            </Link>
+                </Link>
+                <div className="flex items-center">
+                    <Link href={`/courses/${course.id}`}>
+                        <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                    </Link>
+                    <CourseActions courseId={course.id} courseName={course.name} />
+                </div>
+              </CardHeader>
+            </Card>
           ))}
         </div>
       )}

@@ -9,6 +9,7 @@ interface DataContextProps {
   courses: Course[];
   tasks: Task[];
   addCourse: (courseName: string) => void;
+  deleteCourse: (courseId: string) => void;
   addTask: (task: Omit<Task, 'id' | 'courseName'>) => void;
   updateTask: (updatedTask: Task) => void;
   deleteTask: (taskId: string) => void;
@@ -27,6 +28,11 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const newCourse: Course = { id: uuidv4(), name: courseName };
     setCourses([...courses, newCourse]);
   };
+
+  const deleteCourse = (courseId: string) => {
+    setCourses(courses.filter(c => c.id !== courseId));
+    setTasks(tasks.filter(t => t.courseId !== courseId));
+  }
 
   const getCourseById = (courseId: string) => {
     return courses.find(c => c.id === courseId);
@@ -53,7 +59,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }
 
   return (
-    <DataContext.Provider value={{ courses, tasks, addCourse, addTask, updateTask, deleteTask, getCourseById, getTasksByCourse, setTasks }}>
+    <DataContext.Provider value={{ courses, tasks, addCourse, deleteCourse, addTask, updateTask, deleteTask, getCourseById, getTasksByCourse, setTasks }}>
       {children}
     </DataContext.Provider>
   );
