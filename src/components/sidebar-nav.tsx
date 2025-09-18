@@ -45,7 +45,7 @@ export function SidebarNav() {
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
-          <h1 className="text-xl font-semibold font-headline">Grade Pilot</h1>
+          <h1 className="text-xl font-semibold font-headline">GradeMakr</h1>
         </div>
       </SidebarHeader>
       <SidebarContent>

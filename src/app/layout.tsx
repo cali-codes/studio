@@ -5,7 +5,7 @@ import { DataProvider } from '@/context/data-context';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Grade Pilot',
+  title: 'GradeMakr',
   description: 'A comprehensive assignment and grade tracking application.',
 };
 

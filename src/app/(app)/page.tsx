@@ -17,7 +17,7 @@ export default function DashboardPage() {
             Dashboard
           </h1>
           <p className="text-muted-foreground">
-            Welcome to Grade Pilot! Here's an overview of your academic progress.
+            Welcome to GradeMakr! Here's an overview of your academic progress.
           </p>
         </div>
         {courses.length > 0 && <AddCourseForm />}
