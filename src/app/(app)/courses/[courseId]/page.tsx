@@ -20,13 +20,14 @@ export default function CourseDetailPage({
 }) {
   const { getCourseById, getTasksByCourse } = useData();
   const [isAddTaskFormOpen, setIsAddTaskFormOpen] = useState(false);
+  const { courseId } = params;
 
-  const course = getCourseById(params.courseId);
+  const course = getCourseById(courseId);
   if (!course) {
     notFound();
   }
 
-  const tasks = getTasksByCourse(params.courseId);
+  const tasks = getTasksByCourse(courseId);
   const currentGrade = calculateGrade(tasks);
   const pendingTasks = tasks.filter(task => task.status === 'Pending');
 
