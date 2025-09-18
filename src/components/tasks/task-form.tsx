@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/select";
 import { DatePicker } from "../ui/date-picker";
 import { format } from "date-fns";
+import React from 'react';
 
 const formSchema = z.object({
   name: z.string().min(1, "Task name is required"),
@@ -75,6 +76,14 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
   });
   
   const scoreMax = form.watch('points');
+  const taskType = form.watch('taskType');
+
+  React.useEffect(() => {
+    if (taskType === 'Reading') {
+      form.setValue('points', 0);
+    }
+  }, [taskType, form]);
+
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const taskData = {
@@ -127,7 +136,7 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
                 <FormItem>
                   <FormLabel>Task Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g. Mid-term paper" {...field} />
+                    <Input spellCheck="true" placeholder="e.g. Mid-term paper" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -141,7 +150,7 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
                   <FormItem>
                     <FormLabel>Week Number</FormLabel>
                     <FormControl>
-                      <Input type="number" min="1" max="10" {...field} />
+                      <Input spellCheck="true" type="number" min="1" max="10" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -195,7 +204,7 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
                   <FormItem>
                     <FormLabel>Points</FormLabel>
                     <FormControl>
-                      <Input type="number" min="0" {...field} />
+                      <Input spellCheck="true" type="number" min="0" {...field} disabled={taskType === 'Reading'} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -208,7 +217,7 @@ export function TaskForm({ courseId, open, setOpen, taskToEdit }: TaskFormProps)
                   <FormItem>
                     <FormLabel>Score (out of {scoreMax || '...'})</FormLabel>
                     <FormControl>
-                      <Input type="number" min="0" max={scoreMax} {...field} />
+                      <Input spellCheck="true" type="number" min="0" max={scoreMax} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
