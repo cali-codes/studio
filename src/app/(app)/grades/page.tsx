@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useData } from "@/context/data-context";
@@ -46,39 +47,29 @@ export default function GradesPage() {
         <div className="md:col-span-1 space-y-8">
             <Card>
                 <CardHeader>
-                <CardTitle>Overall Performance</CardTitle>
-                <CardDescription>Your cumulative grade based on completed tasks.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="flex items-center justify-between mb-2">
-                        <span className="text-muted-foreground">Overall Grade</span>
-                        <span className="text-2xl font-bold text-primary">{overallGrade.toFixed(2)}%</span>
-                    </div>
-                <Progress value={overallGrade} className="mb-4 h-3" />
-                <div className="flex items-center justify-between text-sm text-muted-foreground">
-                        <span>Total Points Earned: {totalPointsEarned}</span>
-                        <span>Total Possible Points: {totalPossiblePoints}</span>
-                </div>
-                </CardContent>
-            </Card>
-
-            <Card>
-                <CardHeader>
                     <CardTitle>Grades by Course</CardTitle>
                     <CardDescription>Your current grade for each course.</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                 {courses.map(course => {
                     const courseTasks = getTasksByCourse(course.id);
                     const courseGrade = calculateGrade(courseTasks);
+                    const completedCourseTasks = courseTasks.filter(task => task.status === 'Completed' && task.score !== undefined);
+                    const coursePointsEarned = completedCourseTasks.reduce((acc, task) => acc + (task.score || 0), 0);
+                    const courseTotalPoints = calculateTotalPoints(completedCourseTasks);
+
                     return (
                         <Link href={`/courses/${course.id}`} key={course.id}>
                             <div className="p-4 rounded-lg bg-secondary hover:bg-muted transition-colors">
-                                <div className="flex justify-between items-center">
+                                <div className="flex justify-between items-center mb-2">
                                     <p className="font-semibold flex items-center gap-2">
                                         <BookOpen size={16} /> {course.name}
                                     </p>
                                     <p className="font-bold text-primary">{courseGrade.toFixed(2)}%</p>
+                                </div>
+                                <Progress value={courseGrade} className="mb-2 h-2" />
+                                <div className="flex justify-between text-xs text-muted-foreground">
+                                    <span>{coursePointsEarned} / {courseTotalPoints} pts</span>
                                 </div>
                             </div>
                         </Link>
