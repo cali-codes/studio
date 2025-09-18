@@ -71,6 +71,12 @@ export function SuggestTasks({ courseId, courseName }: SuggestTasksProps) {
       const validatedTasks = result.tasks.filter(task => {
         try {
           taskSuggestionSchema.parse(task);
+          // Basic XSS sanitization: check for script tags or event handlers
+          const sanitizedTask = task.replace(/<script.*?>.*?<\/script>/gi, '').trim();
+          if (sanitizedTask !== task || /on\w+ *=/i.test(task)) {
+             console.warn(`Potential XSS attempt blocked in task suggestion: ${task}`);
+             return false;
+          }
           return true;
         } catch (e) {
           console.warn(`Invalid task suggestion received: ${task}`);
