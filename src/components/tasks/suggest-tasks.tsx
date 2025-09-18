@@ -39,6 +39,9 @@ type SuggestTasksProps = {
   courseName: string;
 };
 
+// Simple validator for AI output
+const taskSuggestionSchema = z.string().min(1).max(100); // Tasks should be between 1 and 100 chars
+
 export function SuggestTasks({ courseId, courseName }: SuggestTasksProps) {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -64,7 +67,24 @@ export function SuggestTasks({ courseId, courseName }: SuggestTasksProps) {
         courseName,
         weekNumber: values.weekNumber,
       });
-      setSuggestions(result.tasks);
+      // Validate and sanitize the AI output
+      const validatedTasks = result.tasks.filter(task => {
+        try {
+          taskSuggestionSchema.parse(task);
+          return true;
+        } catch (e) {
+          console.warn(`Invalid task suggestion received: ${task}`);
+          return false;
+        }
+      });
+      setSuggestions(validatedTasks);
+       if (validatedTasks.length === 0 && result.tasks.length > 0) {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "AI returned invalid suggestions. Please try again.",
+        });
+      }
     } catch (error) {
       console.error("Task suggestion failed:", error);
       toast({
