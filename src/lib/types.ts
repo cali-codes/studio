@@ -1,4 +1,4 @@
-export const TASK_TYPES = ["Assignment", "Discussion", "Reply", "Seminar", "Lab"] as const;
+export const TASK_TYPES = ["Assignment", "Discussion", "Reply", "Seminar", "Lab", "Readings"] as const;
 
 export type TaskType = (typeof TASK_TYPES)[number];
 
